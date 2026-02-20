@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FreshNest Mart | Fresh Groceries Delivered</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/chatbot.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header>
+        <div class="container nav">
+            <a href="index.html" class="logo">
+                <i data-lucide="leaf"></i> FreshNest Mart
+            </a>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#products">Shop</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            <div class="nav-actions">
+                <div class="search-bar">
+                    <i data-lucide="search"></i>
+                </div>
+                <div class="login-btn">
+                    <i data-lucide="user"></i>
+                </div>
+                <div class="cart-icon" id="cartOpen">
+                    <i data-lucide="shopping-cart"></i>
+                    <span class="cart-count">0</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container" style="display: flex;">
+            <div class="hero-content">
+                <h1>Fresh Groceries <br><span style="color: var(--primary);">Delivered to Your Doorstep</span></h1>
+                <p>Quality and freshness guaranteed. Shop from 1000+ products including fruits, vegetables, dairy, and
+                    more.</p>
+                <div style="display: flex; gap: 15px;">
+                    <a href="#products" class="btn btn-primary">Shop Now</a>
+                    <a href="#about" class="btn" style="background: #eee;">Learn More</a>
+                </div>
+            </div>
+            <div class="hero-image">
+                <img src="https://images.unsplash.com/photo-1542838132-92c53300491e?w=500&h=400&fit=crop"
+                    alt="Fresh Groceries" style="width: 100%; border-radius: 20px; box-shadow: var(--shadow);">
+            </div>
+        </div>
+    </section>
+
+    <!-- Categories Section -->
+    <section id="categories" class="container">
+        <div class="section-title">
+            <h2>Shop by Category</h2>
+        </div>
+        <div class="category-grid">
+            <div class="category-card" onclick="filterCategory('all')">
+                <i data-lucide="apps"></i>
+                <p>All</p>
+            </div>
+            <div class="category-card" onclick="filterCategory('fruit')">
+                <i data-lucide="apple"></i>
+                <p>Fruits & Veggies</p>
+            </div>
+            <div class="category-card" onclick="filterCategory('dairy')">
+                <i data-lucide="milk"></i>
+                <p>Dairy</p>
+            </div>
+            <div class="category-card" onclick="filterCategory('snacks')">
+                <i data-lucide="cookie"></i>
+                <p>Snacks</p>
+            </div>
+            <div class="category-card" onclick="filterCategory('grains')">
+                <i data-lucide="wheat"></i>
+                <p>Grains</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Products Section -->
+    <section id="products" class="container">
+        <div class="section-title">
+            <h2>Featured Products</h2>
+            <div style="margin-top: 20px;">
+                <input type="text" id="searchInput" placeholder="Search products..."
+                    style="padding: 10px; width: 300px; border: 1px solid #ddd; border-radius: 5px;">
+            </div>
+        </div>
+        <div class="product-grid" id="productGrid">
+            <!-- Products will be injected by JS -->
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" style="background: var(--bg-alt);">
+        <div class="container" style="display: flex; gap: 50px; align-items: center;">
+            <div style="flex: 1;">
+                <svg width="100%" height="300" viewBox="0 0 400 300" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <rect width="400" height="300" rx="10" fill="#fff" />
+                    <text x="200" y="150" text-anchor="middle" fill="#ccc">FreshNest Store Interior</text>
+                </svg>
+            </div>
+            <div style="flex: 1;">
+                <h2>Welcome to FreshNest Mart</h2>
+                <p style="margin: 20px 0;">We are dedicated to providing the freshest produce and highest quality
+                    groceries to our community. Our mission is to make healthy eating accessible and convenient for
+                    everyone.</p>
+                <ul style="margin-bottom: 20px;">
+                    <li style="display: flex; gap: 10px; margin-bottom: 10px;"><i data-lucide="check-circle"
+                            style="color: var(--primary);"></i> Farm-to-table freshness</li>
+                    <li style="display: flex; gap: 10px; margin-bottom: 10px;"><i data-lucide="check-circle"
+                            style="color: var(--primary);"></i> Competitive pricing</li>
+                    <li style="display: flex; gap: 10px; margin-bottom: 10px;"><i data-lucide="check-circle"
+                            style="color: var(--primary);"></i> Sustainable practices</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="container">
+        <div class="section-title">
+            <h2>Get in Touch</h2>
+        </div>
+        <div style="display: flex; gap: 50px;">
+            <div style="flex: 1;">
+                <form id="contactForm">
+                    <div style="margin-bottom: 15px;">
+                        <label>Name</label><br>
+                        <input type="text" required
+                            style="width: 100%; padding: 10px; margin-top: 5px; border: 1px solid #ddd;">
+                    </div>
+                    <div style="margin-bottom: 15px;">
+                        <label>Email</label><br>
+                        <input type="email" required
+                            style="width: 100%; padding: 10px; margin-top: 5px; border: 1px solid #ddd;">
+                    </div>
+                    <div style="margin-bottom: 15px;">
+                        <label>Message</label><br>
+                        <textarea rows="4" required
+                            style="width: 100%; padding: 10px; margin-top: 5px; border: 1px solid #ddd;"></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Send Message</button>
+                </form>
+            </div>
+            <div style="flex: 1;">
+                <h3>Store Information</h3>
+                <p style="margin: 15px 0;"><i data-lucide="map-pin"></i> Near Vishal Mart Berhampur, Odisha, India</p>
+                <p style="margin: 15px 0;"><i data-lucide="phone"></i> +91 99778 44488</p>
+                <p style="margin: 15px 0;"><i data-lucide="mail"></i> contact@freshnestmart.com</p>
+                <p style="margin: 15px 0;"><i data-lucide="user"></i> Owner: Nandini Behera</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>FreshNest Mart</h3>
+                    <p>Your one-stop shop for fresh and healthy groceries.</p>
+                    <div class="social-links">
+                        <a href="#"><i data-lucide="facebook"></i></a>
+                        <a href="#"><i data-lucide="instagram"></i></a>
+                        <a href="#"><i data-lucide="twitter"></i></a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Terms of Service</a></li>
+                        <li><a href="#">FAQ</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Newsletter</h3>
+                    <p>Subscribe for weekly deals!</p>
+                    <div style="display: flex; gap: 5px; margin-top: 15px;">
+                        <input type="email" placeholder="Email"
+                            style="padding: 10px; border-radius: 5px; border: none; flex: 1;">
+                        <button class="btn btn-primary" style="padding: 10px;">Go</button>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                &copy; 2026 FreshNest Mart. All rights reserved. Built for Nandini Behera.
+            </div>
+        </div>
+    </footer>
+
+    <!-- AI Chatbot -->
+    <div class="chatbot-container">
+        <div class="chat-window" id="chatWindow">
+            <div class="chat-header">
+                <h3>FreshNest Assistant</h3>
+                <i data-lucide="x" style="cursor: pointer;" onclick="closeChat()"></i>
+            </div>
+            <div class="chat-body" id="chatBody">
+                <div class="message bot-message">Hi! I'm your FreshNest assistant. How can I help you today?</div>
+            </div>
+            <div class="chat-footer">
+                <input type="text" id="chatInput" placeholder="Ask about products, location...">
+                <button class="send-btn" id="sendMsg">
+                    <i data-lucide="send"></i>
+                </button>
+            </div>
+        </div>
+        <div class="chat-bubble" id="chatBubble">
+            <i data-lucide="message-square"></i>
+        </div>
+    </div>
+
+    <script src="js/app.js"></script>
+    <script src="js/chatbot.js"></script>
+    <script>
+        lucide.createIcons();
+    </script>
+</body>
+
+</html>
